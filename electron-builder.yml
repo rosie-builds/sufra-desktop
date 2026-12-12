@@ -1,0 +1,35 @@
+appId: com.mohamed.sufra
+productName: Sufra
+copyright: Copyright © 2026 Mohamed
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+# native module is swapped for the Windows prebuilt before packaging
+npmRebuild: false
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: Sufra-${version}-${arch}.${ext}
+  # no code signing; skip rcedit so the Windows build works on a Linux CI runner
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: سُفرة
+  artifactName: Sufra-Setup-${version}.${ext}
+portable:
+  artifactName: Sufra-Portable-${version}.${ext}
